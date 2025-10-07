@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Demand Forecasting</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h2>AI Demand Forecasting</h2>
+
+        <label for="productSelect">Select Product:</label>
+        <select id="productSelect">
+            <option value="T-shirts">T-shirts</option>
+            <option value="Jeans">Jeans</option>
+            <option value="Formal Shirts">Trousers</option>
+            <option value="Sarees">Tops</option>
+        </select>
+
+        <button onclick="forecastDemand()">🔍 Forecast Demand</button>
+
+        <canvas id="forecastChart"></canvas>
+
+        <button onclick="window.location.href='admin-dashboard.html'">⬅ Back to Dashboard</button>
+    </div>
+
+    <script src="forecast.js"></script>
+</body>
+</html>

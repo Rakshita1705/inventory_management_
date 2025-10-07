@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Staff Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Welcome, Sales Staff</h2>
+        <input type="text" placeholder="Search...">
+
+        <button onclick="window.location.href='process_sales.html'" 
+        style="display: block; width: 100%; padding: 10px; margin: 10px 0; font-size: 16px; cursor: pointer; background-color: #007bff; color: white; border: none; border-radius: 5px;">
+    🛒 Process Sales Transactions
+</button>
+<button onclick="window.location.href='check_inventory.html'" 
+style="display: block; width: 100%; padding: 10px; margin: 10px 0; font-size: 16px; cursor: pointer; background-color: #007bff; color: white; border: none; border-radius: 5px;">
+📦 Check Available Inventory
+</button>
+<button onclick="window.location.href='digital-receipt.html'" 
+style="display: block; width: 100%; padding: 10px; margin: 10px 0; font-size: 16px; cursor: pointer; background-color: #007bff; color: white; border: none; border-radius: 5px;">
+Generate Digital Receipts
+</button>
+<button onclick="window.location.href='manage-discounts.html'">Manage Discounts & Offers</button>
+<button onclick="window.location.href='customer-loyalty.html'">⭐Customer Loyalty Points</button>
+<button onclick="window.location.href='index.html'">📤 Logout</button>
+
+        <div id="content">
+            <h3>Select an option above</h3>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

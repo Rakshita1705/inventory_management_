@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor Inventory</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            text-align: center;
+        }
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        td {
+            text-align: center;
+        }
+        select {
+            padding: 8px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <h2>Inventory List</h2>
+
+    <!-- Product Selection -->
+    <div>
+        <label for="product-select">Select Product: </label>
+        <select id="product-select">
+            <option value="none">Select a Product</option>
+            <option value="tshirt">T-shirt</option>
+            <option value="jeans">Jeans</option>
+            <option value="jacket">Jacket</option>
+            <option value="sneakers">Sneakers</option>
+            <option value="hats">Hats</option>
+        </select>
+    </div>
+
+    <!-- Size Selection -->
+    <div>
+        <label for="size-select">Select Size: </label>
+        <select id="size-select">
+            <option value="none">Select Size</option>
+            <option value="small">Small</option>
+            <option value="medium">Medium</option>
+            <option value="large">Large</option>
+        </select>
+    </div>
+
+    <!-- Inventory Table -->
+    <table id="inventory-table">
+        <tr>
+            <th>Inventory Name</th>
+            <th>Size</th>
+            <th>Stock Amount</th>
+        </tr>
+
+        <!-- T-shirt Rows -->
+        <tr class="tshirt small">
+            <td>T-shirt</td>
+            <td>Small</td>
+            <td>50</td>
+        </tr>
+        <tr class="tshirt medium">
+            <td>T-shirt</td>
+            <td>Medium</td>
+            <td>60</td>
+        </tr>
+        <tr class="tshirt large">
+            <td>T-shirt</td>
+            <td>Large</td>
+            <td>40</td>
+        </tr>
+
+        <!-- Jeans Rows -->
+        <tr class="jeans small">
+            <td>Jeans</td>
+            <td>Small</td>
+            <td>30</td>
+        </tr>
+        <tr class="jeans medium">
+            <td>Jeans</td>
+            <td>Medium</td>
+            <td>80</td>
+        </tr>
+        <tr class="jeans large">
+            <td>Jeans</td>
+            <td>Large</td>
+            <td>90</td>
+        </tr>
+
+        <!-- Jacket Rows -->
+        <tr class="jacket small">
+            <td>Jacket</td>
+            <td>Small</td>
+            <td>20</td>
+        </tr>
+        <tr class="jacket medium">
+            <td>Jacket</td>
+            <td>Medium</td>
+            <td>15</td>
+        </tr>
+        <tr class="jacket large">
+            <td>Jacket</td>
+            <td>Large</td>
+            <td>15</td>
+        </tr>
+
+        <!-- Sneakers Rows -->
+        <tr class="sneakers small">
+            <td>Sneakers</td>
+            <td>Small</td>
+            <td>40</td>
+        </tr>
+        <tr class="sneakers medium">
+            <td>Sneakers</td>
+            <td>Medium</td>
+            <td>50</td>
+        </tr>
+        <tr class="sneakers large">
+            <td>Sneakers</td>
+            <td>Large</td>
+            <td>30</td>
+        </tr>
+
+        <!-- Hats Rows -->
+        <tr class="hats small">
+            <td>Hats</td>
+            <td>Small</td>
+            <td>60</td>
+        </tr>
+        <tr class="hats medium">
+            <td>Hats</td>
+            <td>Medium</td>
+            <td>15</td>
+        </tr>
+        <tr class="hats large">
+            <td>Hats</td>
+            <td>Large</td>
+            <td>5</td>
+        </tr>
+    </table>
+
+    <script>
+        // JavaScript to handle product and size filtering
+
+        document.getElementById('product-select').addEventListener('change', function() {
+            const selectedProduct = this.value;
+            const selectedSize = document.getElementById('size-select').value;
+            filterTable(selectedProduct, selectedSize);
+        });
+
+        document.getElementById('size-select').addEventListener('change', function() {
+            const selectedProduct = document.getElementById('product-select').value;
+            const selectedSize = this.value;
+            filterTable(selectedProduct, selectedSize);
+        });
+
+        function filterTable(product, size) {
+            const table = document.getElementById('inventory-table');
+            const rows = table.querySelectorAll('tr');
+
+            // Hide all rows initially
+            rows.forEach(row => {
+                row.style.display = 'none';
+            });
+
+            // Only show the relevant rows for selected product and size
+            rows.forEach(row => {
+                if (row.classList.contains(product) && (size === 'none' || row.classList.contains(size))) {
+                    row.style.display = ''; // Show this row
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Performance Reports</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+        table th {
+            background-color: #007bff;
+            color: white;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>👥 Employee Performance Reports</h2>
+        <p>Track and monitor employee efficiency, sales, and performance ratings.</p>
+
+        <!-- Filter Section -->
+        <h3>Filter Reports:</h3>
+        <label for="month">Select Month:</label>
+        <input type="month" id="month" required>
+        <button onclick="filterReports()">View Reports</button>
+
+        <!-- Performance Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Employee Name</th>
+                    <th>Role</th>
+                    <th>Sales Target Achieved (%)</th>
+                    <th>Customer Feedback Score</th>
+                    <th>Performance Rating</th>
+                </tr>
+            </thead>
+            <tbody id="reportData">
+                <tr>
+                    <td>John Doe</td>
+                    <td>Sales Executive</td>
+                    <td>85%</td>
+                    <td>4.7/5</td>
+                    <td>Excellent</td>
+                </tr>
+                <tr>
+                    <td>Jane Smith</td>
+                    <td>Sales Manager</td>
+                    <td>92%</td>
+                    <td>4.5/5</td>
+                    <td>Outstanding</td>
+                </tr>
+                <tr>
+                    <td>Mark Wilson</td>
+                    <td>Cashier</td>
+                    <td>75%</td>
+                    <td>4.2/5</td>
+                    <td>Good</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Summary -->
+        <h3>Overall Performance Summary</h3>
+        <p>Sales team achieved 90% of the target for the selected month, maintaining high customer satisfaction levels. Further training may improve cashier efficiency.</p>
+        <button onclick="window.print()">🖨 Print Performance Report</button>
+    </div>
+
+    <script>
+        function filterReports() {
+            const month = document.getElementById("month").value;
+            if (!month) {
+                alert("Please select a month.");
+                return;
+            }
+            alert(Showing performance reports for: ${month});
+            // Add dynamic filtering logic if needed.
+        }
+    </script>
+</body>
+</html>

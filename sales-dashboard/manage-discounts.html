@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Discounts & Offers</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+        }
+        .container {
+            width: 90%;
+            max-width: 400px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+            background-color: #fff;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            border: none;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>🎁 Manage Discounts & Offers</h2>
+
+        <p>Create or update discount offers for customers:</p>
+
+        <input type="text" id="offerName" placeholder="Offer Name" required>
+        <select id="discountType">
+            <option value="Percentage">Percentage (%)</option>
+            <option value="Flat">Flat Discount (₹)</option>
+        </select>
+        <input type="number" id="discountValue" placeholder="Discount Value" required>
+        
+        <button onclick="addOffer()">Add Offer</button>
+
+        <table id="offersTable">
+            <thead>
+                <tr>
+                    <th>Offer Name</th>
+                    <th>Type</th>
+                    <th>Value</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <script>
+        function addOffer() {
+            const offerName = document.getElementById('offerName').value.trim();
+            const discountType = document.getElementById('discountType').value;
+            const discountValue = document.getElementById('discountValue').value.trim();
+
+            if (!offerName || !discountValue || discountValue <= 0) {
+                alert("Please fill out all fields with valid information.");
+                return;
+            }
+
+            const tableBody = document.querySelector("#offersTable tbody");
+
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                <td>${offerName}</td>
+                <td>${discountType}</td>
+                <td>${discountType === "Percentage" ? discountValue + "%" : "₹" + discountValue}</td>
+                <td><button onclick="deleteOffer(this)">Delete</button></td>
+            `;
+            tableBody.appendChild(row);
+
+            // Clear form fields after submission
+            document.getElementById('offerName').value = '';
+            document.getElementById('discountValue').value = '';
+        }
+
+        function deleteOffer(button) {
+            button.parentElement.parentElement.remove();
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Role-Based Access Control</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Role-Based Access Control</h2>
+
+        <label for="userRole">Select Role:</label>
+        <select id="userRole" onchange="updateAccess()">
+            <option value="Admin">Admin</option>
+            <option value="Manager">Manager</option>
+            <option value="Staff">Staff</option>
+        </select>
+
+        <div id="adminPanel">
+            <h3>Admin Panel</h3>
+            <button>📦 Manage Inventory</button>
+            <button>📊 View Sales Reports</button>
+            <button>👥 Manage Users</button>
+            <button>🔍 AI Demand Forecasting</button>
+        </div>
+
+        <div id="managerPanel">
+            <h3>Manager Panel</h3>
+            <button>📊 View Sales Reports</button>
+            <button>🔍 AI Demand Forecasting</button>
+        </div>
+
+        <div id="staffPanel">
+            <h3>Staff Panel</h3>
+            <button>📦 Manage Inventory</button>
+        </div>
+
+        <button onclick="window.location.href='admin-dashboard.html'">⬅ Back to Dashboard</button>
+    </div>
+
+    <script src="rbac.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <h2>Welcome, Admin</h2>
+        <input type="text" id="search" placeholder="Search...">
+        <div class="menu">
+            <button onclick="window.location.href='manage_inventory.html'">📦 Manage Inventory</button>
+            <button onclick="window.location.href='manage_users.html'">👥 Add/Remove Users</button>
+            <button onclick="window.location.href='sales_reports.html'">📊 View Sales Reports</button>
+            <button onclick="window.location.href='ai_forecasting.html'">🤖 AI Demand Forecasting</button>
+            <button onclick="window.location.href='rbac.html'">🛡 Role-Based Access Control</button>
+            <button class="logout">📤 Logout</button>
+            
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

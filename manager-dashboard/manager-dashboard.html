@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            text-align: center;
+        }
+        .container {
+            max-width: 400px;
+            margin: auto;
+            padding: 20px;
+            background: #fff;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+        h2 {
+            text-align: center;
+        }
+        .menu-button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .menu-button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Welcome, Manager</h2>
+        
+        <a href="monitor_inventory.html" class="menu-button">📦 Monitor Inventory</a>
+        <a href="approve_reject.html" class="menu-button">✅ Approve/Reject Sales Orders</a>
+        
+        <!-- Track Sales Navigation Button -->
+        <a href="track- sales.html" class="menu-button">📊 Track Daily/Weekly Sales</a>
+        
+        <a href="restocking_alerts.html" class="menu-button">🔔 Restocking Alerts</a>
+        <a href="employee_performance.html" class="menu-button">👥 Employee Performance Reports</a>
+        
+        <!-- Logout Button -->
+        <a href="index.html" class="menu-button" style="background: red;">🚪 Logout</a>
+    </div>
+</html>
